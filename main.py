@@ -24,16 +24,23 @@ def procesar_linea(linea):
     - Suma todos
     - Retorna el resultado
     """
-    valores = linea.split(',')
+    # dividir en campos separados por coma, ignorando la nueva línea al final
+    valores = linea.strip().split(',')
+    # si la línea está vacía (e.g. sólo un salto de línea) su suma es 0
+    if not valores or (len(valores) == 1 and valores[0] == ''):
+        return 0
+
     suma = 0
     for valor in valores:
         valor_limpio = limpiar_valor(valor)
-        if not linea:  # Si esta vacio
-            return 0
+        # los campos vacíos ("", "   ") se consideran cero y se saltan
+        if valor_limpio == '':
+            continue
         try:
             numero = int(float(valor_limpio))  # Primero a float, luego a int
         except ValueError:
-            return 0  # Si no se puede convertir, es 0
+            # si no se puede convertir simplemente lo ignoramos como 0
+            continue
         suma += numero
     return suma
 
